@@ -4,7 +4,7 @@
 **Date:** December 26, 2026 (`v1.0.0`)  
 **MSC 2020:** `Primary 11N36; Secondary 11N05, 11N37, 11L05`  
 **Repository:** https://github.com/LeonardoArzeno/twin-prime-leak-cut-one-half-fourier-euler  
-**Zenodo DOI:** *(pending publication)*
+**Zenodo DOI:** [10.5281/zenodo.25671208](https://doi.org/10.5281/zenodo.25671208) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25671208.svg)](https://doi.org/10.5281/zenodo.25671208)
 
 ## Overview
 
