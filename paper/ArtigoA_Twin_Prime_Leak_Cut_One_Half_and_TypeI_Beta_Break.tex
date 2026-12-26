@@ -1,0 +1,484 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\EHL}{\mathrm{EHL}}
+\newcommand{\Hb}{\mathrm{H1}}
+\newcommand{\Hm}{\mathrm{H2}}
+\newcommand{\SG}{\mathfrak{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Twin-Prime Leak Cut to $c < 1/2$ and Extended Type~I Range]{Expanding the Twin-Prime Leak Cut to the Sharp $L^1$ Ceiling $c < 1/2$ via Exact Fourier Decoupling and Sifted Fourier--Laplace Euler Products, with an Extended Smooth-Variable Type~I Range down to $V > X^{139/303}$}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \texttt{0009-0006-0536-4673}. Accompanying reproducible Python verification scripts (\texttt{verify\_\allowbreak frente2\_\allowbreak c\_\allowbreak 1\_\allowbreak 3\_\allowbreak breakthrough.py}, \texttt{test\_\allowbreak c\_\allowbreak to\_\allowbreak 1\_\allowbreak 2\_\allowbreak fourier\_\allowbreak sieve.py}, \texttt{verify\_\allowbreak c\_\allowbreak 1\_\allowbreak 2\_\allowbreak breakthrough.py}, and \texttt{test\_\allowbreak beta\_\allowbreak break\_\allowbreak B\_\allowbreak Y.py}) accompany this manuscript.}
+\date{December 26, 2026 (revised)}
+
+\subjclass[2020]{Primary 11N36; Secondary 11N05, 11N37, 11L05}
+\keywords{Twin primes, leak bound, Elliott--Halberstam conjecture, Lichtman bilinear estimate, Fourier decoupling, Selberg upper-bound sieve, shifted-contour Euler product, spectral large sieve}
+
+\begin{document}
+
+\begin{abstract}
+For a smooth cut profile $\chi \in C^\infty(\R)$ with $\chi \equiv 1$ on $(-\infty, \frac{1}{2}]$ and $\chi \equiv 0$ on $[1, \infty)$ (in particular the Mathlib profile $\chi_0(s) = 1 - S(4s - \frac{5}{2})$), put $\ell_N := (\log(N+2))^c$, $h_N(k) := \log k \cdot \chi(\log k / \ell_N)$, and $g_{h_N} := h_N * \mu$, splitting the twin-prime sum identically into dials and leak: $\sum_{n \le N}\Lambda(n)\Lambda(n+2) = V_{\log - h_N}(N) + V_{h_N}(N)$. Previously, the leak bound $V_{h_N}(N) = o(N)$ (and hence $\EHL(c) \implies \sum_{n \le N}\Lambda(n)\Lambda(n+2) = \SG N + o(N)$) was established for $0 < c < \frac{1}{6}$ in Lean~4~\cite{Arzeno2026lb,Arzeno2026h1} via a pointwise divisor bound on exceptional integers, and expanded to $0 < c < \frac{1}{4}$~\cite{Arzeno2026art4} via an unsifted Graham--Selberg $L^2$-moment, while remaining locked below $\frac{1}{4}$ by the twin constraints $c < \alpha$ and $c < \beta - \alpha$ with $\beta < \frac{1}{2}$ in Lichtman's bilinear expander~\cite{Lichtman2026}.
+
+We close the entire gap to the sharp $L^1$ exceptional-set ceiling $c < \beta$ (reaching $0 < c < \frac{1}{2}$, tripling the original $\frac{1}{6}$ ceiling and doubling $\frac{1}{4}$) and analyze the residual $\beta < \frac{1}{2}$ wall:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Weighted Graham--Selberg jump to $c < \frac{1}{3}$ ($c < \frac{2}{3}\beta$) using only untwisted $\Hb$:} Retaining the exceptional indicator $E(n+2)$ inside the $L^2$-moment via $E^2 = E$ and majorizing $E$ by a Selberg upper-bound sieve $\Lambda_\cV^+$ at level $R_S = A^{1/10}$ preserves $\gcd(q_1, q_2) = 1$ for $c < \alpha$, factoring the main term under Bombieri--Vinogradov to $A\cL^{c - (\beta - \alpha) + o(1)}$ and lowering the requirement to $c < 2(\beta - \alpha)$ (strictly optimal at $p = 2$ among even integer H\"older exponents $p \ge 2$). This step uses only the untwisted Lean-formalized hypotheses $\Hb, \Hm$ of~\cite{Arzeno2026h1}.
+  \item \emph{Elimination of $c < \alpha$ and expansion to $0 < c < \frac{1}{2}$ ($0 < c < \beta$) via twisted $\Hb^{\mathrm{twist}}$:} Extending $u\chi(u)$ to $F \in C_c^\infty([-1/2, 1])$, we prove an exact pointwise Fourier decoupling identity for $g_{h_N}(aq)$ ($\gcd(a, q) = 1$) whose $a$-factor $\omega_{\xi, S}(a) = (\prod_{i \in S} p_i)^{2\pi i\xi/\ell_N}$ is unimodular and whose $q$-factor satisfies $|c_\xi(q)| \le \tau(q)$. We then prove a prime-twisted bilinear estimate $\Hb^{\mathrm{twist}}$ (Lemma~\ref{lem:twisted_H1}) inside Lichtman's framework~\cite{Lichtman2026}: on the major arcs~\cite[(8.5)]{Lichtman2026} absorbs $\omega_{\xi, S}$ directly into the arbitrary unimodular weight $v_p$, while on the minor arcs multiplicativity $\omega(a)\overline{\omega(b)} = \omega(c')\overline{\omega(c)}$ conjugates the transition operator by a diagonal unitary $\Omega$, leaving Sections~10--11 of~\cite{Lichtman2026} verbatim. On the exceptional set $E(n+2) = 1$, restricting $(k_1 k_2, P_\cV) = 1$ prior to Selberg majorization preserves $\gcd(q_1, q_2) = 1$ for $\alpha < c < \beta$, and a shifted-contour Fourier--Laplace finite Euler product ($s_j = \frac{1}{\ell_N} \mp i\frac{2\pi\xi_j}{\ell_N}$, with exact local $p \mid g$ correction) proves $Q_{\mathrm{prime}}^{(\cV)}(Y) \ll_{\chi, k} \cL^{2c - \alpha}$, giving $V_{h_N}^{\mathrm{exc}}(A) \ll_{\chi, k} A\cL^{c - \beta + \alpha/2 + o(1)} = o(A)$ for every $0 < c < \beta - \alpha/2$. Taking $\alpha \to 0^+$ and $\beta = \frac{1}{2} - \delta$ yields $V_{h_N}(N) = o(N)$ and $\EHL(c) \implies \text{infinitely many twin primes}$ for every $0 < c < \frac{1}{2}$.
+  \item \emph{Generalized $\beta < \frac{1}{2}$ trace-barrier proposition and extended smooth-variable Type~I range:} Under explicit operator-power hypotheses, we extend the structural barrier of~\cite{Arzeno2026art4} to non-uniform auxiliary multiplicities $(J_1, \dots, J_k)$, growing $k \le B$, and non-dyadic prime partitions, and document the partial-transpose operator $\mathsf{B}_Y$. Conversely, on the smooth-variable Type~I determinant sum $S_Y(\mathbf{c}, W)$ ($b m v_1 - a r v_2 = h(a-b)$, $0 < \beta < 1$), Poisson summation in $v_1$ together with trilinear Kloosterman-fraction bounds extends the power-saving range beyond the elementary Poisson limit $V > X^{1/2}$ down to $V > X^{16/33} \approx X^{0.4848}$ via published~\cite{BC2018} and down to $V > X^{139/303} \approx X^{0.4587}$ via~\cite{Arzeno2026dls}.
+\end{enumerate}
+\emph{Scope and dependency disclaimer:} The twin-prime corollary remains conditional on the open long Elliott--Halberstam hypothesis $\EHL(c)$ at level $x\exp(-(\log x)^c/2)$. Moreover, as noted in~\cite{Arzeno2026lb,Arzeno2026h1}, Lichtman's preprint~\cite{Lichtman2026} (arXiv:2611.28392v1) is not yet peer-reviewed; while Theorem~\ref{thm:c_1_3} ($0 < c < \frac{1}{3}$) invokes only the untwisted Lean-formalized estimate $\Hb$ of~\cite{Arzeno2026h1}, Theorem~\ref{thm:c_1_2}(1),(3),(4) ($0 < c < \frac{1}{2}$) rely on the paper-proved twisted extension Lemma~\ref{lem:twisted_H1} (whose Lean~4 formalization is not carried out here), and the $V > X^{139/303}$ exponent of Theorem~\ref{thm:typeI_beta} relies on the companion preprint~\cite{Arzeno2026dls} (while $V > X^{16/33}$ relies only on published~\cite{BC2018}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Recall from~\cite{Arzeno2026lb,Arzeno2026h1,Arzeno2026art4} the exact splitting of the twin-prime sum for any cut function $h : \N \to \R$:
+\begin{equation}\label{eq:split}
+  \sum_{n=1}^{N}\Lambda(n)\Lambda(n+2) \;=\; V_{\log - h}(N) + V_h(N),
+  \qquad
+  V_h(N) \;:=\; \sum_{n=1}^{N}\Lambda(n)\,g_h(n+2),
+  \qquad
+  g_h \;:=\; h * \mu.
+\end{equation}
+Fix $c > 0$ and a smooth cutoff $\chi \in C^\infty(\R)$ with $\chi \equiv 1$ on $(-\infty, \frac{1}{2}]$ and $\chi \equiv 0$ on $[1, \infty)$ (for instance the exact Mathlib smooth transition profile $\chi_0(s) = 1 - S(4s - \frac{5}{2})$ used in~\cite{Arzeno2026lb,Arzeno2026h1}). Set $\ell_N := (\log(N+2))^c$, $Y := e^{\ell_N}$, and
+\begin{equation}\label{eq:hN}
+  h_N(k) \;:=\; \log k \cdot \chi\!\left(\frac{\log k}{\ell_N}\right),
+\end{equation}
+so that $h_N(k) = 0$ for all $k \ge Y$. Let $\EHL(c)$ denote the long Elliott--Halberstam hypothesis asserting Bombieri--Vinogradov for primes in the fixed residue class $n \equiv -2 \pmod{q}$ up to level $x\exp(-(\log x)^c / 2)$. In~\cite{Arzeno2026lb}, the leak bound $V_{h_N}(N) = o(N)$ and the conditional twin-prime deduction $\EHL(c) \implies \sum_{n \le N}\Lambda(n)\Lambda(n+2) = \SG N + o(N)$ were formalized in Lean~4 for $0 < c < \frac{1}{6}$ under two explicit hypotheses: $\Hb(\alpha, \beta, \zeta)$ (the shift-$2$ form of Lichtman's bilinear estimate~\cite{Lichtman2026} for $0 < \alpha < \beta < \frac{1}{2}$, $\frac{2}{3} < \zeta < 1$) and $\Hm$ (weighted Bombieri--Vinogradov for $\mu$). In~\cite{Arzeno2026h1} (v2), both untwisted $\Hb$ and $\Hm$ were proved in Lean~4 without \texttt{sorry}. In~\cite{Arzeno2026art4}, replacing the pointwise divisor bound on exceptional integers $E(n+2) = 1$ by the unsifted Graham--Selberg $L^2$-moment $\sum_{A < n \le 2A}\Lambda(n)|g_{h_N}(n+2)|^2 \ll A\ell_N$ expanded the range to $0 < c < \frac{1}{4}$.
+
+In~\cite{Arzeno2026art4}, two structural obstacles appeared to block further progress while $\beta < \frac{1}{2}$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Leaving $E(n+2)$ outside the $L^2$-moment yielded $c < \beta - \alpha$, which together with $c < \alpha$ forced $2c < \beta < \frac{1}{2}$, i.e.\ $c < \frac{1}{4}$.
+  \item Even after bringing $E(n+2)$ inside the $L^2$-moment via a Selberg sieve majorant (which relaxes $c < \beta - \alpha$ to $c < 2(\beta - \alpha)$ and yields $c < \frac{2}{3}\beta < \frac{1}{3}$), the requirement $c < \alpha$ (demanding that every active prime $p \in [e^{\cL^\alpha}, e^{\cL^\beta}]$ exceed the cut $Y = e^{\cL^c}$) still sacrificed one-third of the available $\beta$-interval.
+\end{enumerate}
+
+The first main contribution of this paper is to resolve \emph{both} obstacles: Theorem~\ref{thm:c_1_3} reaches $0 < c < \frac{1}{3}$ using only the untwisted Lean-formalized $\Hb$ and $\Hm$ of~\cite{Arzeno2026h1}, while Theorem~\ref{thm:c_1_2} proves a prime-twisted extension $\Hb^{\mathrm{twist}}$ inside Lichtman's framework~\cite{Lichtman2026} (Lemma~\ref{lem:twisted_H1}) and pushes $V_{h_N}(N) = o(N)$ all the way to the exact $L^1$ ceiling $c < \beta$ (reaching $0 < c < \frac{1}{2}$).
+
+\begin{theorem}[Intermediate $c < 1/3$ jump and $p = 2$ optimality for $c < \alpha$]\label{thm:c_1_3}
+Let $0 < c < \alpha < \beta < \frac{1}{2}$ and $\frac{2}{3} < \zeta < 1$. Keep the notation of~\cite{Arzeno2026art4}, with $E(m) \in \{0, 1\}$ indicating fewer than $3k$ active dyadic prime intervals in $[e^{\cL^\alpha}, e^{\cL^\beta}]$ ($\cL = \log A$).
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{(Sifted second moment for $c < \alpha$):} Unconditionally (using only Bombieri--Vinogradov for primes and Selberg's upper-bound sieve),
+  \begin{equation}\label{eq:sifted_l2_small_c}
+    \sum_{A < n \le 2A} \Lambda(n)\,\bigl|g_{h_N}(n+2)\bigr|^2\,E(n+2)
+    \;\ll_{\chi, k}\; A\,\cL^{c - (\beta - \alpha) + o(1)}.
+  \end{equation}
+  Consequently, by Cauchy--Schwarz with $E^2 = E$,
+  \[
+    \Bigl|\sum_{A < n \le 2A}\Lambda(n)\,g_{h_N}(n+2)\,E(n+2)\Bigr|
+    \;\ll_{\chi, k}\; A\,\cL^{\frac{c}{2} - (\beta - \alpha) + o(1)} \;=\; o(A)
+  \]
+  whenever $c < 2(\beta - \alpha)$. Together with the untwisted Lean-formalized inputs $\Hb(\alpha, \beta, \zeta)$ and $\Hm$ of~\cite{Arzeno2026h1}, combining $c < \alpha$ and $c < 2(\beta - \alpha)$ yields $3c < 2\beta$, expanding $V_{h_N}(N) = o(N)$ to $0 < c < \frac{2}{3}\beta$ (in particular $0 < c < \frac{1}{3}$).
+  \item \emph{(Strict optimality of $p = 2$ among even integer H\"older moments):} Within this H\"older interpolation scheme on $E^p = E$, replacing Cauchy--Schwarz by any even integer exponent $p \ge 2$ yields threshold $c < \frac{p}{p-1}(\beta - \alpha)$ and combined ceiling $c_{\max}(p) = \frac{p}{2p-1}\beta$, which is strictly maximized at $p = 2$ ($c_{\max}(2) = \frac{2}{3}\beta$; real exponents $p \in (1, 2)$ would improve the threshold if accessible).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Fourier decoupling, sifted Fourier--Laplace Euler product, and expansion to $0 < c < 1/2$]\label{thm:c_1_2}
+Let $\chi \in C^\infty(\R)$ satisfy $\chi \equiv 1$ on $(-\infty, \frac{1}{2}]$ and $\chi \equiv 0$ on $[1, \infty)$ (in particular $\chi_0(s) = 1 - S(4s - \frac{5}{2})$), and let $h_N(k) = \log k \cdot \chi(\log k / \ell_N)$ with $\ell_N = (\log(N+2))^c$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{(Elimination of $c < \alpha$ on typical integers via $\Hb^{\mathrm{twist}}$):} For \emph{any} $0 < \alpha < \beta < \frac{1}{2}$, $\frac{2}{3} < \zeta < 1$, and $0 < c < \zeta$ (in particular allowing $\alpha < c < \beta$), combining Lemma~\ref{lem:fourier_decouple}, $\Hm$, and the prime-twisted Lichtman bilinear estimate $\Hb^{\mathrm{twist}}$ (Lemma~\ref{lem:twisted_H1}) yields
+  \begin{equation}\label{eq:typ_bound}
+    \sum_{A < n \le 2A}\Lambda(n)\,g_{h_N}(n+2)\,T(n+2) \;\ll_{\chi, k, A_1}\; A\,\cL^{-A_1}
+  \end{equation}
+  for every fixed $A_1 > 0$.
+  \item \emph{(Unconditional sifted Fourier--Laplace second moment for $\alpha < c < \beta$):} For every $0 < \alpha < c < \beta < \frac{1}{2}$ and every exceptional pattern $\cV = \{1, \dots, B\} \setminus S$ ($|S| \le 3k - 1$), unconditionally (using only Bombieri--Vinogradov for primes and Selberg's sieve),
+  \begin{equation}\label{eq:sifted_l2_overlap}
+    \sum_{A < n \le 2A}\Lambda(n)\,\bigl|g_{h_N}(n+2)\bigr|^2\,\Psi_\cV(n+2)
+    \;\ll_{\chi, k}\; A\,\cL^{2c - \beta + o(1)},
+  \end{equation}
+  where the $\alpha$-dependence cancels identically between the restricted quadratic form $Q_{\mathrm{prime}}^{(\cV)}(Y) \ll_{\chi, k} \cL^{2c - \alpha}$ and the Selberg sieve density $\cL^{-(\beta - \alpha) + o(1)}$.
+  \item \emph{(Sharp $L^1$ ceiling $c < \beta$, reaching $0 < c < \frac{1}{2}$):} By Cauchy--Schwarz against $\sum_{A < n \le 2A}\Lambda(n)\Psi_\cV(n+2) \ll_k A\cL^{-(\beta - \alpha) + o(1)}$,
+  \begin{equation}\label{eq:exc_1_2}
+    \Bigl|\sum_{A < n \le 2A}\Lambda(n)\,g_{h_N}(n+2)\,E(n+2)\Bigr|
+    \;\ll_{\chi, k}\; A\,\cL^{c - \beta + \frac{\alpha}{2} + o(1)} \;=\; o(A)
+  \end{equation}
+  whenever $0 < c < \beta - \frac{\alpha}{2}$. Taking $(\alpha, \beta, \zeta) = (\delta, \frac{1}{2} - \delta, \frac{3}{4})$ with $\delta = \frac{1/2 - c}{3} > 0$, part~(1) and~\eqref{eq:exc_1_2} yield $V_{h_N}(N) = o(N)$ for every $0 < c < \frac{1}{2}$.
+  \item \emph{(Twin primes under $\EHL(c)$ for $0 < c < \frac{1}{2}$):} For every $0 < c < \frac{1}{2}$, combining part~(3) with $\EHL(c)$ implies $\sum_{n \le N}\Lambda(n)\Lambda(n+2) = \SG N + o(N)$ and the existence of infinitely many twin primes.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sharpness of the $L^1$ threshold $c = \beta$]\label{rem:sharpness}
+No $o(A)$ bound on $\sum_{A < n \le 2A}\Lambda(n)|g_{h_N}(n+2)|E(n+2)$ is possible for $c > \beta$ without cancellation inside $E(n+2)$. Indeed, when $c > \beta$, consider shifted primes $n + 2 = p \cdot m$ with $p \in (e^{\cL^\beta}, Y^{1/2}]$ prime and $m$ $Y$-rough ($P^-(m) > Y$). Every such $n + 2$ misses all prime intervals in $[e^{\cL^\alpha}, e^{\cL^\beta}]$ (so $E(n+2) = 1$) and satisfies $g_{h_N}(n+2) = \mu(m)\log p$ (since $p \le Y^{1/2}$ lies where $\chi \equiv 1$ and no prime of $m$ is $< Y$). By the lower-bound sieve, for each $p \in (e^{\cL^\beta}, Y^{1/2}]$ there are $\gg A / (p\log Y) = A/(p\cL^c)$ such shifted primes $n \in (A, 2A]$ weighted by $\Lambda(n)$. Summing $|g_{h_N}(n+2)| = \log p$ over $p \in (e^{\cL^\beta}, Y^{1/2}]$ yields
+\[
+  \sum_{A < n \le 2A}\Lambda(n)\,\bigl|g_{h_N}(n+2)\bigr|\,E(n+2)
+  \;\gg\; \frac{A}{\cL^c} \sum_{e^{\cL^\beta} < p \le Y^{1/2}} \frac{\log p}{p}
+  \;\asymp\; \frac{A}{\cL^c}\bigl(\tfrac{1}{2}\cL^c - \cL^\beta\bigr) \;\gg\; A,
+\]
+ruling out $o(A)$ for every $c > \beta$. Pushing $c$ beyond $\frac{1}{2}$ therefore requires breaking $\beta < \frac{1}{2}$ in Lichtman's bilinear estimate.
+\end{remark}
+
+Our second group of results sharpens the diagnosis of the $\beta < \frac{1}{2}$ trace-power wall and extends the smooth-variable Type~I range of the determinant bilinear form $S_Y$ below the elementary Poisson threshold $V = X^{1/2}$.
+
+\begin{proposition}[Generalized $\beta < 1/2$ barrier for trace-power expanders]\label{prop:gen_barrier}
+Consider the minor-arc operator $\mathsf{A}$ of~\cite[Sections~9--11]{Lichtman2026} at scale $x$ ($\cL = \log x$), generalized to allow arbitrary non-uniform auxiliary multiplicities $(J_1, \dots, J_k)$ across $k$ disjoint prime intervals $\cP_1, \dots, \cP_k \subset [e^{\cL^\alpha}, e^{\cL^\beta}]$ (dyadic or non-dyadic, with $k$ fixed or growing) whose top scale satisfies $\lambda_k = \cL^\beta$, with $D = \prod_{i=1}^k \prod_{l=1}^{J_i} p_{i, l} \le x$ shared across each edge and walk length $2R$. Assume:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \emph{(Typicality of the active divisor):} $b = \prod_{i=1}^k p_i \mid n + h$ is supported on typical integers $n + h \le x$ with $\omega(n+h) \ll \log\cL$, so $k \ll \log\cL$;
+  \item \emph{(Lemma~9.5 interpolation and linked-transition bound~\cite[(11.13)]{Lichtman2026}):} $(DY)^{1/(2R)} e^{-G} \ll 1$, where the per-step logarithmic saving satisfies $G \le \frac{1}{2}\sum_{i=1}^k \log(J_i + 1) + O(\log\cL)$;
+  \item \emph{(Pigeonhole limit in $\mathrm{SL}_2(\Z/M_{\mathrm{walk}}\Z)$):} the product $M_{\mathrm{walk}}$ of distinct primes along a generic $2R$-step walk (which contains at least $2R$ distinct primes from $\cP_k$, so $\log M_{\mathrm{walk}} \ge 2R\cL^\beta$) satisfies $M_{\mathrm{walk}} \le x$, i.e.\ $2R\cL^\beta \le \log M_{\mathrm{walk}} \le \cL$.
+\end{enumerate}
+Then for every choice of $(k, J_1, \dots, J_k, R)$ (fixed or growing with $x$), one has $G \ll (\log\cL)^2$, $R \gg \cL^\beta / (\log\cL)^2$, and hence
+\begin{equation}\label{eq:gen_beta_wall}
+  \frac{\cL^{2\beta}}{(\log\cL)^2} \;\ll\; 2R\cL^\beta \;\le\; \log M_{\mathrm{walk}} \;\le\; \cL
+  \;\Longrightarrow\; \beta \;\le\; \frac{1}{2} + o(1).
+\end{equation}
+\end{proposition}
+
+\begin{theorem}[Extended smooth-variable Type~I range for $S_Y$ below $V = X^{1/2}$]\label{thm:typeI_beta}
+Let $h \in \Z\setminus\{0\}$ be fixed, let $0 < \beta < 1$, and set $Y = \exp(O(\cL^\beta)) = X^{o(1)}$. Consider the smooth-variable determinant bilinear form
+\[
+  S_Y(\mathbf{c}, W) \;:=\; \sum_{\substack{a, b \in \cA,\; (a, b) = 1 \\ a, b \sim Y}} \eta_Y(a)\eta_Y(b) \sum_{\substack{m, r \sim M,\; v_1, v_2 \sim V \\ b m v_1 - a r v_2 = h(a - b)}} c_m \overline{c_r}\,W\!\left(\frac{v_1}{V}\right) W\!\left(\frac{v_2}{V}\right),
+\]
+where $M V \asymp X$, $W \in C_c^\infty((0, \infty))$, and $|c_m| \le \cL^C$. Define the explicit zero-frequency Poisson main term
+\begin{equation}\label{eq:MY_main}
+\begin{aligned}
+  M_Y(\mathbf{c}, W)
+  &\;:=\; \sum_{\substack{a, b \in \cA,\; (a, b) = 1 \\ a, b \sim Y}} \eta_Y(a)\eta_Y(b)
+  \sum_{\substack{m, r \sim M \\ \gcd(bm, ar) \mid h(a - b)}} c_m \overline{c_r}\,
+  \frac{\gcd(bm, ar)}{a r}\,V \\
+  &\qquad\times \int_{\R} W(u)\,W\!\left(\frac{b m u}{a r} - \frac{h(a - b)}{a r V}\right)du.
+\end{aligned}
+\end{equation}
+Then there exists $c_1(\eta) > 0$ such that, for every $0 < \beta < 1$ (and even $Y \le X^{\delta_0(\eta)}$),
+\begin{equation}\label{eq:typeI_power}
+  S_Y(\mathbf{c}, W) \;=\; M_Y(\mathbf{c}, W) \;+\; O_{h, W, \eta}\!\bigl(X Y \cdot X^{-c_1(\eta)}\bigr)
+\end{equation}
+holds:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item for every $V > X^{\frac{16}{33} + \eta}$ ($\frac{16}{33} \approx 0.48485$, i.e.\ $M < X^{\frac{17}{33} - \eta}$), using the published trilinear Kloosterman-fraction bound of Bettin and Chandee~\cite[Theorem~1]{BC2018};
+  \item for every $V > X^{\frac{139}{303} + \eta}$ ($\frac{139}{303} \approx 0.45875$, i.e.\ $M < X^{\frac{164}{303} - \eta}$), using the double spectral large sieve~\cite[Theorem~1.1, eq.~(1.2)]{Arzeno2026dls}.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Fourier Decoupling and Proof of Theorems~\ref{thm:c_1_3} and~\ref{thm:c_1_2}}\label{sec:proof_c}
+
+\subsection{Proof of Theorem~\ref{thm:c_1_3}}
+
+Recall the exact pointwise square identity~\cite[Lemma~1.1]{Arzeno2026art4}: for any $h$ supported on $k < Y$ and any $m \ge 1$,
+\begin{equation}\label{eq:sq_id}
+  \bigl|g_h(m)\bigr|^2 \;=\; \sum_{\substack{k_1, k_2 < Y \\ L \mid m}} h(k_1)\,h(k_2)\,\mu(u_1)\,\mu(u_2)\,\mu^2(t)\,\1_{(t, u_1 u_2) = 1},
+\end{equation}
+where $g = \gcd(k_1, k_2)$, $u_1 = k_1/g$, $u_2 = k_2/g$, $L = \operatorname{lcm}(k_1, k_2) = g u_1 u_2$, and $t = m/L$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:c_1_3}]
+(1) Since $E(m) \in \{0, 1\}$, we have $E(m)^2 = E(m)$ and Cauchy--Schwarz gives
+\begin{align*}
+  \Bigl|\sum_{A < n \le 2A}\Lambda(n)\,g_{h_N}(n+2)\,E(n+2)\Bigr|
+  &\;\le\; \Bigl(\sum_{A < n \le 2A}\Lambda(n)\,|g_{h_N}(n+2)|^2\,E(n+2)\Bigr)^{1/2} \\
+  &\qquad\times \Bigl(\sum_{A < n \le 2A}\Lambda(n)\,E(n+2)\Bigr)^{1/2}.
+\end{align*}
+The second factor is $\ll_k (A\cL^{-(\beta - \alpha) + o(1)})^{1/2}$ by Step~7 of~\cite{Arzeno2026lb}. For the first factor, cover $E(m) \le \sum_{|S| \le 3k - 1}\Psi_\cV(m)$ where $\cV = \{1, \dots, B\} \setminus S$ and $\Psi_\cV(m) = \1_{(m, P_\cV) = 1}$ with $P_\cV = \prod_{j \in \cV}\prod_{p \in \cP_j} p$. There are $\sum_{r < 3k}\binom{B}{r} \ll_k (\log\cL)^{3k-1} = \cL^{o(1)}$ patterns $\cV$. Majorize $\Psi_\cV(m) \le \Lambda_\cV^+(m) := \bigl(\sum_{r \mid (m, P_\cV),\, r \le R_S}\rho_r\bigr)^2 = \sum_{q_2 \le R_S^2,\, q_2 \mid P_\cV}\lambda_{q_2}^+\1_{q_2 \mid m}$ by the Selberg upper-bound sieve at level $R_S := A^{1/10}$ ($|\rho_r| \le 1$, $|\lambda_{q_2}^+| \le \tau_3(q_2)$). Since every prime in $P_\cV$ satisfies $p \le z_{\max} = e^{2\cL^\beta}$, the sifting parameter is $s = \frac{\log R_S}{\log z_{\max}} = \frac{1}{20}\cL^{1-\beta} \to \infty$, so Selberg's $\Lambda^2$ upper-bound sieve combined with the Fundamental Lemma of sieve theory~\cite[Theorem~6.9 and Chapter~7]{FI2010} gives
+\begin{equation}\label{eq:selberg_density}
+  \sum_{q_2 \le R_S^2} \frac{\lambda_{q_2}^+}{\varphi(q_2)}
+  \;=\; \bigl(1 + O(e^{-s\log s})\bigr)\prod_{p \mid P_\cV}\left(1 - \frac{1}{p-1}\right)
+  \;\ll_k\; 2^{-B} \;=\; \cL^{-(\beta - \alpha) + o(1)}.
+\end{equation}
+
+In~\eqref{eq:sq_id}, expand $\mu^2(t)\1_{(t, u_1 u_2)=1} = \sum_{d^2 \mid t}\mu(d)\sum_{e \mid (t, u_1 u_2)}\mu(e)$ and truncate at $d \le D_0 := (\log A)^{300} < Y$ (the tail $d > D_0$ contributes $\ll (\log Y)^2 \sum_{d > D_0}\sum_{n \le 2A,\, d^2 \mid n+2}\Lambda(n)\tau(n+2)^2 \ll A(\log A)^{-28} + A^{3/4+\eps}$). Set $q_1 := L\operatorname{lcm}(d^2, e) \le Y^4 D_0^2 = A^{o(1)}$. When $c < \alpha$, every prime dividing $q_1$ is $\le Y < e^{\cL^\alpha} \le p_{\min}(P_\cV)$, while every prime dividing $q_2$ belongs to $P_\cV$. Hence $\gcd(q_1, q_2) = 1$ identically, and $q_1 q_2 \le A^{1/5 + o(1)} \ll A^{1/2}(\log A)^{-300}$. The coefficient of $q = q_1 q_2$ is bounded by $(\log Y)^2 \tau(q_1)^4 \tau_3(q_2) \le (\log Y)^2 \tau(q)^4$. By Cauchy--Schwarz, Brun--Titchmarsh, and Bombieri--Vinogradov for primes $n \equiv -2 \pmod{q}$ (with $B' = 300$), the error summed over $q \le A^{1/5 + o(1)}$ and all $\cL^{o(1)}$ patterns $\cV$ is $O(A(\log A)^{-20})$. The main term factors exactly by $\gcd(q_1, q_2) = 1$ into
+\[
+  A \cdot Q_{\mathrm{prime}}(Y) \cdot \sum_{q_2 \le R_S^2}\frac{\lambda_{q_2}^+}{\varphi(q_2)}
+  \;\ll_k\; A \cdot \log Y \cdot \cL^{-(\beta - \alpha) + o(1)} \;=\; A\,\cL^{c - (\beta - \alpha) + o(1)},
+\]
+using Graham's diagonalization bound $Q_{\mathrm{prime}}(Y) \ll_\chi \log Y$~\cite{Graham1978,Arzeno2026art4}. Multiplying by the second factor $(A\cL^{-(\beta-\alpha)+o(1)})^{1/2}$ proves~\eqref{eq:sifted_l2_small_c} and part~(1).
+
+(2) For any even integer $p \ge 2$, restrict to shifted primes $n + 2 = q m$ with $q \in (Y^{1/4}, Y^{1/2}]$ prime, $P^-(m) > Y$, and $(m, P_\cV) = 1$ (which lie in $E(n+2) = 1$ and satisfy $|g_{h_N}(n+2)| = \log q \asymp \log Y$, as $q \le Y^{1/2}$ and $P^-(m) > Y$). By the lower-bound sieve, for each $q \in (Y^{1/4}, Y^{1/2}]$ the number of such shifted primes weighted by $\Lambda(n)$ is $\gg A\cL^{-(\beta-\alpha)}/(q\log Y)$, so summing $(\log q)^p$ over $q \in (Y^{1/4}, Y^{1/2}]$ yields $\sum \Lambda(n)|g_{h_N}(n+2)|^p E(n+2) \gg A(\log Y)^{p-1}\cL^{-(\beta-\alpha)}$. Applying H\"older with exponents $(p, \frac{p}{p-1})$ to $g_{h_N} E = (g_{h_N} E^{1/p}) \cdot E^{1 - 1/p}$ yields
+\[
+  \bigl(A\cL^{c(p-1) - (\beta-\alpha)}\bigr)^{1/p}\bigl(A\cL^{-(\beta-\alpha)}\bigr)^{1 - 1/p}
+  \;=\; A\,\cL^{c(1 - 1/p) - (\beta - \alpha)},
+\]
+giving $c < \frac{p}{p-1}(\beta - \alpha)$. Together with $c < \alpha$, eliminating $\alpha$ forces $(2p - 1)c < p\beta$, i.e.\ $c_{\max}(p) = \frac{p}{2p-1}\beta$, which strictly decreases in $p \ge 2$ ($p = 2 \mapsto \frac{2}{3}\beta$, $p = 4 \mapsto \frac{4}{7}\beta$, $p \to \infty \mapsto \frac{1}{2}\beta$).
+\end{proof}
+
+\subsection{Exact Fourier Decoupling of \texorpdfstring{$g_{h_N}(aq)$}{g\_hN(aq)}}
+
+\begin{lemma}[Exact Fourier decoupling of $g_{h_N}(aq)$]\label{lem:fourier_decouple}
+Let $\chi \in C^\infty(\R)$ satisfy $\chi \equiv 1$ on $(-\infty, \frac{1}{2}]$ and $\chi \equiv 0$ on $[1, \infty)$. Extend $u \mapsto u\chi(u)$ ($u \ge 0$) to a compactly supported smooth function $F \in C_c^\infty([-1/2, 1])$ (by multiplying by a smooth cutoff equal to $1$ on $[0, 1]$ and $0$ on $(-\infty, -1/2]$), and let $\widehat{F}(\xi) := \int_\R F(u)\e(-\xi u)\,du$. Then $|\widehat{F}(\xi)| \ll_M (1 + |\xi|)^{-M}$ for every $M > 0$, and for every squarefree integer $a = p_1\cdots p_k \ge 1$ and every $q \ge 1$ with $\gcd(a, q) = 1$,
+\begin{equation}\label{eq:fourier_decouple}
+  g_{h_N}(a q)
+  \;=\; \ell_N \sum_{S \subseteq \{1, \dots, k\}} (-1)^{k - |S|}
+  \int_{-\infty}^{\infty} \widehat{F}(\xi)\,\omega_{\xi, S}(a)\,c_\xi(q)\,d\xi,
+\end{equation}
+where
+\[
+  \omega_{\xi, S}(a) \;:=\; \Bigl(\prod_{i \in S} p_i\Bigr)^{\frac{2\pi i \xi}{\ell_N}},
+  \qquad
+  c_\xi(q) \;:=\; \sum_{d_2 \mid q} \mu\!\left(\frac{q}{d_2}\right)\,d_2^{\frac{2\pi i \xi}{\ell_N}}.
+\]
+Moreover, $|\omega_{\xi, S}(a)| = 1$ and $|c_\xi(q)| \le \tau(q)$ identically for all $\xi \in \R$, $S \subseteq \{1, \dots, k\}$, and $q \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(a, q) = 1$, every divisor $d \mid aq$ factors uniquely as $d = d_1 d_2$ with $d_1 \mid a$ and $d_2 \mid q$, and $\mu(aq/d) = \mu(a/d_1)\mu(q/d_2)$. Because $F(u) = 0$ for all $u \ge 1$ and $d_1 d_2 \ge 1$ gives $\frac{\log(d_1 d_2)}{\ell_N} \ge 0$, we have $h_N(d_1 d_2) = \ell_N F\bigl(\frac{\log d_1 + \log d_2}{\ell_N}\bigr)$ for \emph{all} $d_1 \mid a$ and $d_2 \mid q$ (automatically enforcing $d_1 d_2 < Y$). By Fourier inversion on $F \in C_c^\infty(\R)$,
+\[
+  F\!\left(\frac{\log d_1 + \log d_2}{\ell_N}\right)
+  \;=\; \int_{-\infty}^{\infty} \widehat{F}(\xi)\,d_1^{\frac{2\pi i \xi}{\ell_N}}\,d_2^{\frac{2\pi i \xi}{\ell_N}}\,d\xi.
+\]
+Since $\{d_2 : d_2 \mid q\}$ is finite, interchanging the finite divisor sum over $d_2 \mid q$ with the absolutely convergent $\xi$-integral and indexing the $2^k$ divisors $d_1 = \prod_{i \in S} p_i$ of the squarefree integer $a$ (so $\mu(a/d_1) = (-1)^{k - |S|}$) yields~\eqref{eq:fourier_decouple}. The bounds $|\omega_{\xi, S}(a)| = 1$ and $|c_\xi(q)| \le \sum_{d_2 \mid q} 1 = \tau(q)$ are immediate.
+\end{proof}
+
+\begin{lemma}[Prime-twisted bilinear estimate $\Hb^{\mathrm{twist}}$]\label{lem:twisted_H1}
+Keep the hypotheses and notation of~\cite[Sections~6 and~8--11]{Lichtman2026} adapted to shift $+2$ (as in~\cite{Arzeno2026h1}): fix $0 < \alpha < \beta < \frac{1}{2}$, $\frac{2}{3} < \zeta < 1$, and $\delta, C, C_0, C_w, A_2 > 0$. For sufficiently large fixed $k$, admissible active prime intervals $\cP_1, \dots, \cP_k \subset [e^{\cL^\alpha}, e^{\cL^\beta}]$, any subset $S \subseteq \{1, \dots, k\}$, and any real parameter $\tau \in \R$, define the completely multiplicative unimodular weight
+\[
+  \omega(m) \;:=\; \prod_{i \in S}\prod_{\substack{p \mid m \\ p \in \cP_i}} p^{i\tau}, \qquad \bigl|\omega(m)\bigr| = 1.
+\]
+For $x/4 \le X = MN \le 3x$, $M, N \ge x^\delta$, $\tilde{\alpha}_m = \mu(m)R_z(m)m^{iv}w(m)$ ($|v| \le x^{C_0}$, $\|w\|_\infty + \operatorname{Var}(w) \le C_w$), and $|\beta_r| \le \cL^C$, set
+\[
+  S_{Y_0, \omega}(q) \;:=\; \sum_{\substack{a \in \cA,\; m, r \\ mr + 2 = a q}} \eta_{Y_0}(a)\,\omega(a)\,\tilde{\alpha}_m\,\beta_r,
+  \qquad
+  Q_{Y_0, \omega} \;:=\; V^{-2} \sum_{q \ge 1} \bigl|S_{Y_0, \omega}(q)\bigr|^2.
+\]
+Then, uniformly in $S \subseteq \{1, \dots, k\}$ and $\tau \in \R$ (assuming the validity of~\cite[Sections~6 and~8--11]{Lichtman2026} at shift $+2$),
+\begin{equation}\label{eq:twisted_H1}
+  Q_{Y_0, \omega} \;\ll_{A_2}\; X Y_0\,\cL^{-A_2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Splitting $Q_{Y_0, \omega} = Q_{Y_0, \omega}^{\mathrm{maj}} + Q_{Y_0, \omega}^{\mathrm{min}}$ via the identical major/minor arc kernel $H^{\mathrm{maj}} + H^{\mathrm{min}}$ of~\cite[(6.15)--(6.18)]{Lichtman2026} (and discarding $(a, b) > 1$ and $(b, s) > 1$ or $(a, n) > 1$ by Lemmas~6.2 and~9.2 of~\cite{Lichtman2026}, which use only $|\omega(a)| = 1$):
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Major arcs (\cite[Proposition~8.2]{Lichtman2026}):} Expanding $e(jb(mr+2)/q)$ by Dirichlet characters mod~$q$ and Mellin inversion reduces $|Q_{Y_0, \omega}^{\mathrm{maj}}|$ to the exact mean-square integral~\cite[(8.5)]{Lichtman2026} with the single-interval prime Dirichlet polynomial
+  \[
+    P_{\xi'}(t) \;=\; \frac{1}{P}\sum_{P \le p < 2P} v_p\, p^{i(t + \xi')}, \qquad |v_p| \le 1.
+  \]
+  Inserting $\omega(a)$ multiplies each prime $p \in \cP_i$ ($i \in S$) by $p^{i\tau}$, which is absorbed directly into the coefficient $v_p \mapsto v_p p^{i\tau}$ (still satisfying $|v_p p^{i\tau}| \le 1$ identically, with no change to $M_\chi(t)$ or $N_\Omega(t)$). Since~\cite[(8.5)]{Lichtman2026} is proved uniformly over all $|v_p| \le 1$ and $\xi' \in \R$, we obtain $|Q_{Y_0, \omega}^{\mathrm{maj}}| \ll_{A_2} X Y_0\cL^{-A_2}$ uniformly in $S$ and $\tau$.
+  \item \emph{Minor arcs (\cite[Sections~9--11]{Lichtman2026}):} Let $\mathsf{T}_D$ and $\mathsf{A}_D = \mathsf{G}\mathsf{T}_D\mathsf{G}$ be the untwisted self-adjoint operators on $\mathcal{H}_D = \ell^2(\mathscr{S}, \kappa_J)$ defined in~\cite[(9.9)--(9.10) and (9.18)]{Lichtman2026}. Along every allowed transition $(\mathsf{v}, c) \to (\mathsf{v}', c')$ with shared auxiliary divisor $d = \gcd(c, c')$, $c = b d$, and $c' = a d$, complete multiplicativity and unimodularity $|\omega(d)| = 1$ give the exact identity
+  \[
+    \omega(a)\,\overline{\omega(b)}
+    \;=\; \omega(a)\,\omega(d)\,\overline{\omega(b)\,\omega(d)}
+    \;=\; \omega(c')\,\overline{\omega(c)}.
+  \]
+  Define the diagonal unitary operator $(\Omega h)(\mathsf{v}, c) := \omega(c)\,h(\mathsf{v}, c)$ on $\mathcal{H}_D$. Then the twisted transition operator satisfies $\mathsf{T}_D^{(\omega)} = \Omega^* \mathsf{T}_D \Omega$, and because the good-state projection $\mathsf{G}$ acts diagonally by multiplication by a $\{0, 1\}$-indicator, $\Omega$ commutes with $\mathsf{G}$, yielding
+  \[
+    \langle f_D,\; \mathsf{T}_D^{(\omega)} f_D \rangle \;=\; \langle \Omega f_D,\; \mathsf{T}_D (\Omega f_D) \rangle,
+    \qquad
+    \langle f_D,\; \mathsf{A}_D^{(\omega)} f_D \rangle \;=\; \langle \Omega f_D,\; \mathsf{A}_D (\Omega f_D) \rangle.
+  \]
+  Since $\Omega$ is diagonal unitary, $\|\Omega f_D\| = \|f_D\|$ and $\sup|\Omega f_D| = \sup|f_D|$ identically. Applying Lemma~9.4, Lemma~9.5, and Proposition~9.6 of~\cite{Lichtman2026} directly to the untwisted operator $\mathsf{A}_D$ evaluated on the vector $\Omega f_D$ (without modifying a single step of the root averaging in Section~10 or prime-lifetime bounds in Section~11) yields $|Q_{Y_0, \omega}^{\mathrm{min}}| \ll_{A_2} X Y_0\cL^{-A_2}$ uniformly in $S$ and $\tau$.
+\end{enumerate}
+Summing the major and minor arc bounds proves~\eqref{eq:twisted_H1}.
+\end{proof}
+
+\subsection{Shifted-Contour Finite Euler Product for \texorpdfstring{$Q_{\mathrm{prime}}^{(\cV)}(Y)$}{Q\_prime\^{}(V)(Y)}}
+
+For an exceptional pattern $\cV = \{1, \dots, B\} \setminus S$ ($|S| \le 3k - 1$), define the restricted leak weight
+\begin{equation}\label{eq:g_restricted}
+  g_{h_N}^{(\cV)}(m) \;:=\; \sum_{\substack{k \mid m,\; k < Y \\ (k, P_\cV) = 1}} h_N(k)\,\mu\!\left(\frac{m}{k}\right).
+\end{equation}
+Whenever $\Psi_\cV(m) = \1_{(m, P_\cV) = 1} = 1$, every divisor $k \mid m$ automatically satisfies $(k, P_\cV) = 1$, so $g_{h_N}(m)\Psi_\cV(m) = g_{h_N}^{(\cV)}(m)\Psi_\cV(m)$ identically. Set $C_{\mathrm{sq}} := \prod_{p > 2}(1 - \frac{1}{p(p-1)}) \approx 0.7476$. For each odd prime $p$, the Bombieri--Vinogradov main-term factor from $\mu^2(t)\1_{(t, u_1 u_2)=1}$ in~\eqref{eq:sq_id} equals $1 - \frac{1}{p(p-1)}$ when $p \nmid L$, equals $1 - \frac{1}{p}$ when $p \mid u_1 u_2$, and equals $1 - \frac{1}{p^2}$ when $p \mid g$ and $p \nmid u_1 u_2$ (since $\varphi(L p^2)/\varphi(L) = p^2$ whenever $p \mid L$). Thus the exact restricted Graham--Selberg main-term quadratic form is
+\begin{equation}\label{eq:Q_V}
+  Q_{\mathrm{prime}}^{(\cV)}(Y)
+  \;:=\; C_{\mathrm{sq}} \sum_{\substack{k_1, k_2 < Y \\ (k_1 k_2, 2 P_\cV) = 1}}
+  \frac{h_N(k_1)\,h_N(k_2)\,\mu(u_1)\,\mu(u_2)}{\varphi(g u_1 u_2)}
+  \prod_{p \mid u_1 u_2} \kappa_p
+  \prod_{\substack{p \mid g \\ p \nmid u_1 u_2}} \gamma_p,
+\end{equation}
+where
+\[
+  \kappa_p \;:=\; \frac{1 - p^{-1}}{1 - (p(p-1))^{-1}},
+  \qquad
+  \gamma_p \;:=\; \frac{1 - p^{-2}}{1 - (p(p-1))^{-1}} \;=\; 1 + O\!\left(\frac{1}{p^3}\right).
+\]
+
+\begin{lemma}[Shifted-contour finite Euler product bound]\label{lem:euler_Q}
+Let $0 < \alpha < c < \beta < \frac{1}{2}$, $z_0 = e^{\cL^\alpha}$, $Y = e^{\cL^c}$, $z_1 = e^{\cL^\beta}$, and let $\cV = \{1, \dots, B\} \setminus S$ with $|S| \le 3k - 1$. Then
+\begin{equation}\label{eq:Q_V_bound}
+  Q_{\mathrm{prime}}^{(\cV)}(Y) \;\ll_{\chi, k}\; \cL^{2c - \alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $G(u) := e^u F(u) \in C_c^\infty([-1/2, 1])$ and $\widehat{G}(\xi) := \int_\R G(u)\e(-\xi u)\,du$, so $|\widehat{G}(\xi)| \ll_M (1 + |\xi|)^{-M}$ for every $M > 0$ and
+\[
+  h_N(k) \;=\; \ell_N F\!\left(\frac{\log k}{\ell_N}\right)
+  \;=\; \ell_N \int_{-\infty}^{\infty} \widehat{G}(\xi)\,k^{-s(\xi)}\,d\xi,
+  \qquad s(\xi) \;:=\; \frac{1 - 2\pi i\xi}{\ell_N}.
+\]
+Because $h_N(k) = 0$ for all $k \ge Y$ and no prime $p \ge Y$ can divide $k_1, k_2 < Y$, the sum~\eqref{eq:Q_V} equals the sum over \emph{all} $Y$-smooth positive integers $k_1, k_2 \ge 1$ with $(k_1 k_2, 2 P_\cV) = 1$ (since terms with $\max(k_1, k_2) \ge Y$ vanish identically). Because $\operatorname{Re}(s(\xi)) = 1/\ell_N > 0$ and only finitely many primes $p < Y$ occur, the double sum over $Y$-smooth $(k_1, k_2)$ with $k_1^{-s(\xi_1)} k_2^{-\overline{s(\xi_2)}}$ converges absolutely, so Fubini's theorem yields the exact finite Euler-product representation
+\begin{equation}\label{eq:Q_V_euler}
+  Q_{\mathrm{prime}}^{(\cV)}(Y)
+  \;=\; C_{\mathrm{sq}}\,\ell_N^2 \iint_{\R^2} \widehat{G}(\xi_1)\,\overline{\widehat{G}(\xi_2)}
+  \prod_{\substack{2 < p < Y \\ p \notin \cP_\cV}} E_p\bigl(s(\xi_1),\, \overline{s(\xi_2)}\bigr)\,d\xi_1\,d\xi_2.
+\end{equation}
+For each prime $p < Y$ with $p \notin \{2\} \cup \cP_\cV$, writing $p_j := p^{-s_j}$ ($s_1 = s(\xi_1)$, $s_2 = \overline{s(\xi_2)}$) and $p_{12} := p_1 p_2$, summing over pairs $(a_1, a_2) = (v_p(k_1), v_p(k_2))$ with $|a_1 - a_2| \le 1$ (noting that $a_1 = a_2 \ge 1$ carries $\gamma_p$, while $|a_1 - a_2| = 1$ carries $-\kappa_p$) gives the exact local factor
+\begin{align}
+  E_p(s_1, s_2)
+  &\;=\; 1 + \frac{\gamma_p\, p_{12} - \kappa_p(p_1 + p_2)}{(p-1)(1 - p_{12}/p)} \nonumber \\
+  &\;=\; 1 - \frac{1}{p-1} + \frac{(p^{-s_1} - 1)(p^{-s_2} - 1)}{p-1} + O\!\left(\frac{1}{p^2}\right), \label{eq:Ep}
+\end{align}
+using $\gamma_p = 1 + O(p^{-3})$ and $\kappa_p = 1 - p^{-1} + O(p^{-2})$.
+
+Every prime $p \in (2, Y) \setminus \cP_\cV$ lies in one of two ranges:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Range~1 ($2 < p \le z_0 = e^{\cL^\alpha}$):} For $|\xi_1|, |\xi_2| \le \Xi := \cL^{(c - \alpha)/2}$, we have $|s_j|\log p \ll (1 + |\xi_j|)\cL^{-(c-\alpha)}$, hence $|p^{-s_j} - 1| \ll (1 + |\xi_j|)\frac{\log p}{\ell_N}$ and
+  \[
+    \prod_{2 < p \le z_0} \bigl|E_p(s_1, s_2)\bigr|
+    \;\ll\; \exp\!\left(-\sum_{2 < p \le z_0}\frac{1}{p-1} + O\!\left(\frac{(1+|\xi_1|)(1+|\xi_2|)(\log z_0)^2}{\ell_N^2}\right)\right)
+    \;\ll\; \frac{1}{\log z_0} \;=\; \cL^{-\alpha},
+  \]
+  since $(1 + |\xi_1|)(1 + |\xi_2|)(\log z_0)^2/\ell_N^2 \ll \Xi^2\cL^{-2(c-\alpha)} = \cL^{-(c-\alpha)} = o(1)$.
+  \item \emph{Range~2 ($p \in \bigcup_{j \in S} \cP_j$, $p < Y$):} Since $|S| \le 3k - 1$ and $\sum_{p \in \cP_j}(p-1)^{-1} = \log 2 + o(1)$, while $|p^{-s_j}| \le 1$ gives $|E_p(s_1, s_2)| \le 1 + \frac{3}{p-1} + O(p^{-2})$,
+  \[
+    \prod_{\substack{p \in \bigcup_{j \in S}\cP_j \\ p < Y}} \bigl|E_p(s_1, s_2)\bigr|
+    \;\ll\; \exp\!\left(3\sum_{j \in S}\log 2\right) \;\ll_k\; 1.
+  \]
+\end{itemize}
+On the tail $\max(|\xi_1|, |\xi_2|) > \Xi$, the trivial bound $|E_p(s_1, s_2)| \le 1 + 3/(p-1) + O(p^{-2})$ yields $\prod |E_p| \ll_k (\log z_0)^3 = \cL^{3\alpha}$, while $|\widehat{G}(\xi_1)\widehat{G}(\xi_2)| \ll_M \Xi^{-M} = \cL^{-M(c-\alpha)/2}$, which is $O_A(\cL^{-A})$ for every $A > 0$ by choosing $M$ large. Integrating~\eqref{eq:Q_V_euler} over $\R^2$ therefore yields $Q_{\mathrm{prime}}^{(\cV)}(Y) \ll_{\chi, k} \ell_N^2 \cdot \cL^{-\alpha} = \cL^{2c - \alpha}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:c_1_2}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c_1_2}]
+(1) Decompose $\Lambda(n)$ on $(A, 2A]$ via Vaughan's identity (at $W = A^{1/100}$ with $z$-rough factor $R_z(m)$, exactly as in~\cite{Arzeno2026lb,Lichtman2026}) and split $T(n+2) = \sum_{J \in \cI_{3k}}\phi_J(n+2)$ ($|\cI_{3k}| \le B^{3k} = \cL^{o(1)}$).
+
+\emph{Type~I sum:} Expanding $g_{h_N}(qh+2) = \sum_{d < Y,\, d \mid qh+2} h_N(d)\mu((qh+2)/d)$, $R_z(h)$ by~\cite[(5.16)]{Lichtman2026} ($r \le z^{R+1} = A^{o(1)}$), and $\phi_J(qh+2)$ by Brun's sieve~\cite[(5.12)]{Lichtman2026} ($d' \le D_R = A^{o(1)}$), write $N = qr\ell + 2 = dm$. Since $d'$ is odd and $d' \mid N$, $\gcd(d', qr) = 1$, while $\gcd(d, qr) \mid 2$. Thus $m = N/d \le 4A/d$ is restricted to a single residue class modulo $m_0 := \frac{qr}{\gcd(2, qr)}\cdot\frac{d'}{\gcd(d, d')} \le A^{1/20 + o(1)} \ll (4A/d)^{1/2}(\log A)^{-B'}$ (as $d < Y = A^{o(1)}$). Applying weighted Bombieri--Vinogradov for $\mu$ ($\Hm$, \cite[Lemma~5.4]{Lichtman2026}) separately for each $d < Y$ and summing $\sum_{d < Y} |h_N(d)| \cdot \frac{A}{d}\cL^{-A_2} \ll A\cL^{2c - A_2}$ yields $O_{A_1}(A\cL^{-A_1})$ for every $0 < c < 1$, with no $c < \alpha$ restriction.
+
+\emph{Type~II sum:} On each dyadic box $m \sim M$, $r \sim N$ ($MN \asymp A$, $M, N \ge A^\delta$) with $\alpha_m$ supported on $z$-rough integers and $|\beta_r| \le \cL^C$, discard the negligible terms $p^2 \mid mr + 2$ ($p \in \cP_0$), which contribute $\ll A\cL^{2C+5}e^{-\cL^\alpha} = O_{A_1}(A\cL^{-A_1})$ by $|g_{h_N}(v)| \le (\log Y)\tau(v)$. On the remaining pairs, Ramar\'e's identity~\cite[Lemma~6.1]{Lichtman2026} writes $\phi_J(mr+2) = \sum_{a \mid mr+2,\, a \in \cA} \phi^-(q)/\prod_i(\omega_i(q)+1)$ with $q = (mr+2)/a$ coprime to $a$. Substituting Lemma~\ref{lem:fourier_decouple} gives
+\[
+  T \;=\; \ell_N \sum_{S \subseteq \{1,\dots,k\}} (-1)^{k-|S|}
+  \int_{-\infty}^{\infty} \widehat{F}(\xi)\sum_{Y_0} T_{Y_0, \xi, S}\,d\xi + O_{A_1}(A\cL^{-A_1}),
+\]
+where $T_{Y_0, \xi, S} = \sum_{q \le 4A/Y_0} \tilde{c}_\xi(q)\,S_{Y_0, \xi, S}(q)$ with $|\tilde{c}_\xi(q)| \le |c_\xi(q)| \le \tau(q)$ and
+\[
+  S_{Y_0, \xi, S}(q) \;:=\; \sum_{\substack{a \in \cA,\; m, r \\ mr + 2 = aq}} \eta_{Y_0}(a)\,\omega_{\xi, S}(a)\,\alpha_m\,\beta_r.
+\]
+Truncate $|\xi| > \cL^{A_1 + 10}$ using $|\widehat{F}(\xi)| \ll_M (1+|\xi|)^{-M}$ and the trivial bound $|T_{Y_0,\xi,S}| \ll A\cL^{O(1)}$. For $|\xi| \le \cL^{A_1 + 10}$, Cauchy--Schwarz on $q$ gives
+\[
+  |T_{Y_0, \xi, S}|^2 \;\le\; \Bigl(\sum_{q \le 4A/Y_0}\tau(q)^2\Bigr)\sum_{q \ge 1}|S_{Y_0,\xi,S}(q)|^2
+  \;\ll\; \frac{A}{Y_0}\cL^3 \cdot Q_{Y_0, \xi, S}.
+\]
+Applying Lemma~\ref{lem:twisted_H1} with $\tau = \frac{2\pi\xi}{\ell_N}$ gives $Q_{Y_0, \xi, S} \ll_{A_2} A Y_0\cL^{-A_2}$ uniformly in $S \subseteq \{1, \dots, k\}$ and $|\xi| \le \cL^{A_1 + 10}$. Choosing $A_2 > 2A_1 + 10$ and integrating over $\xi$ with $\int_\R |\widehat{F}(\xi)|\,d\xi \ll 1$ proves~\eqref{eq:typ_bound}.
+
+(2)--(4) For each exceptional pattern $\cV = \{1, \dots, B\} \setminus S$ ($|S| \le 3k - 1$), replace $g_{h_N}(m)$ by $g_{h_N}^{(\cV)}(m)$ using $g_{h_N}(m)\Psi_\cV(m) = g_{h_N}^{(\cV)}(m)\Psi_\cV(m)$, and majorize $\Psi_\cV \le \Lambda_\cV^+$ at level $R_S = A^{1/10}$ exactly as in Theorem~\ref{thm:c_1_3}. Because $(k_1 k_2, P_\cV) = 1$, $e \mid u_1 u_2 \mid L$, and $d \le D_0 = (\log A)^{300} < e^{\cL^\alpha} \le p_{\min}(P_\cV)$, every prime factor of $q_1 = L\operatorname{lcm}(d^2, e)$ lies outside $\cP_\cV$, so $\gcd(q_1, q_2) = 1$ holds \emph{identically} even for $\alpha < c < \beta$. Bombieri--Vinogradov factors the main term into $A \cdot Q_{\mathrm{prime}}^{(\cV)}(Y) \cdot \sum_{q_2}\lambda_{q_2}^+/\varphi(q_2)$. Combining Lemma~\ref{lem:euler_Q} ($Q_{\mathrm{prime}}^{(\cV)}(Y) \ll_{\chi, k} \cL^{2c - \alpha}$) with~\eqref{eq:selberg_density} ($\ll_k \cL^{-(\beta-\alpha)+o(1)}$) cancels $\alpha$ identically and proves~\eqref{eq:sifted_l2_overlap}:
+\[
+  \sum_{A < n \le 2A}\Lambda(n)\,\bigl|g_{h_N}(n+2)\bigr|^2\,\Psi_\cV(n+2)
+  \;\ll_{\chi, k}\; A\,\cL^{2c - \alpha}\cdot\cL^{-(\beta - \alpha) + o(1)} \;=\; A\,\cL^{2c - \beta + o(1)}.
+\]
+Cauchy--Schwarz against $\sum_{A < n \le 2A}\Lambda(n)\Psi_\cV(n+2) \ll_k A\cL^{-(\beta-\alpha)+o(1)}$ and summing over all $\cL^{o(1)}$ patterns $\cV$ establishes~\eqref{eq:exc_1_2}. When $0 < c \le \frac{1}{8}$, Theorem~\ref{thm:c_1_3} already applies; when $\frac{1}{8} < c < \frac{1}{2}$, setting $\delta = \frac{1/2 - c}{3} > 0$, $\alpha = \delta$, $\beta = \frac{1}{2} - \delta$, $\zeta = \frac{3}{4}$ gives $0 < \alpha < c < \beta < \frac{1}{2}$ and $c - \beta + \frac{\alpha}{2} = -\frac{3}{2}\delta < 0$, proving $V_{h_N}(N) = o(N)$. Part~(4) follows immediately from the dials equivalence of~\cite[Theorem~1.2(b), Corollary~1.3, and Remark~1.4]{Arzeno2026lb} (which already uses $\chi_0 \in C^\infty$).
+\end{proof}
+
+\section{Generalized \texorpdfstring{$\beta < 1/2$}{beta < 1/2} Barrier and Extended Type~I Range}\label{sec:beta}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gen_barrier}]
+By hypothesis~(a), $k \ll \log\cL$. Since $D = \prod_{i=1}^k \prod_{l=1}^{J_i} p_{i,l} \le x$ forces $J_i \le \cL$, hypothesis~(b) yields
+\[
+  G \;\le\; \frac{1}{2}\sum_{i=1}^k \log(J_i + 1) + O(\log\cL) \;\ll\; k\log\cL \;\ll\; (\log\cL)^2.
+\]
+Moreover, $\log(DY) \ge \log Y \ge \lambda_k = \cL^\beta$, so $(DY)^{1/(2R)} e^{-G} \ll 1$ requires $2R \ge \log(DY)/(G + O(1)) \gg \cL^\beta / (\log\cL)^2$. Substituting this lower bound on $2R$ into hypothesis~(c) ($2R\cL^\beta \le \log M_{\mathrm{walk}} \le \cL$) proves~\eqref{eq:gen_beta_wall} and hence $\beta \le \frac{1}{2} + o(1)$.
+\end{proof}
+
+\begin{remark}[Partial-transpose operator $\mathsf{B}_Y$ and trace scaling]\label{rem:partial_transpose}
+One natural attempt to remove auxiliary primes ($D = 1, J = 0$) is to drop $b$ from the vertex and consider the partial-transpose operator $\mathsf{B}_Y$ on $V_0 = [M, 2M]\times[N, 2N]$ ($|V_0| = X$), with kernel $\mathsf{B}_Y((m,s),(r,n)) = \sum_{(a,b)=1}\eta_Y(a)\eta_Y(b) H^{\mathrm{min}}(bmn - ars; a, b)$. This raises the expected vertex degree from $O(1)$ to $\asymp Y$; however, because $n/r = (a/b)(s/m) + O(M^{-2})$ with $a/b \in [1/4, 4]$, local slope blocks disappear. Consequently, even if $\mathsf{B}_Y^{\mathrm{min}}$ achieved optimal square-root expansion ($\|\mathsf{B}_Y^{\mathrm{min}}\| \ll \sqrt{Y}$), bounding its norm via the $2R$-step trace $\operatorname{Tr}((\mathsf{B}_Y^{\mathrm{min}}/Y)^{2R}) \approx X Y^{-R}$ requires $R > \log X / \log Y = \cL^{1-\beta}$, forcing the product of moduli along a generic $2R$-step walk to satisfy $M_{\mathrm{walk}} = \prod_{j=1}^{2R} a_j b_j \asymp Y^{4R} \ge X^4 > X$ for every $\beta \in (0, 1]$. Thus trace methods on $\mathsf{B}_Y$ fail the pigeonhole limit by a factor of~$4$ at every $\beta$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:typeI_beta}]
+Fix $a, b \in \cA \cap [Y, 4Y]$ with $\gcd(a, b) = 1$ (there are $O(Y^2) = X^{o(1)}$ pairs, absorbed into any power saving $X^{-c_1(\eta)}$). Group pairs $(m, r) \sim M$ by $g_0 := \gcd(bm, ar)$. A solution to $b m v_1 - a r v_2 = h(a - b)$ exists only if $g_0 \mid h(a - b)$ (at most $\tau(|h(a - b)|) = X^{o(1)}$ values of $g_0$). For each $g_0 \mid h(a - b)$, write $b m = g_0 m_0$, $a r = g_0 r_0$ with $\gcd(m_0, r_0) = 1$ and $m_0 \sim M_0 := YM/g_0$, $r_0 \sim R_0 := YM/g_0$ (balanced: $M_0 \asymp R_0$), and set $\vartheta_0 := h(a - b)/g_0$ ($|\vartheta_0| \ll Y/g_0 = X^{o(1)}$).
+
+The equation $m_0 v_1 - r_0 v_2 = \vartheta_0$ fixes $v_1 \equiv \vartheta_0 \overline{m_0} \pmod{r_0}$ with $v_2 = (m_0 v_1 - \vartheta_0)/r_0$. Applying Poisson summation in $v_1 \bmod{r_0}$ yields the $k = 0$ main term (whose sum over $a, b, g_0, m_0, r_0$ is precisely $M_Y(\mathbf{c}, W)$ in~\eqref{eq:MY_main}) plus the dual sum truncated at $K_0 \asymp \frac{r_0}{V} X^\eps \asymp \frac{Y M}{g_0 V} X^\eps = \frac{Y M^2}{g_0 X} X^\eps$:
+\[
+  \Sigma^{\mathrm{dual}}(a, b, g_0)
+  \;=\; \sum_{\substack{m_0 \sim M_0,\; r_0 \sim R_0 \\ \gcd(m_0, r_0) = 1}}
+  \tilde{c}_{m_0}\,\overline{\tilde{c}_{r_0}}\,\frac{V}{r_0}
+  \sum_{1 \le |k| \le K_0} \widehat{\Phi}_{a, b, g_0}\!\left(\frac{k V}{r_0}\right)
+  e\!\left(\vartheta_0\, k\,\frac{\overline{m_0}}{r_0}\right),
+\]
+where $\tilde{c}_{m_0} = c_{g_0 m_0 / b}\1_{b \mid g_0 m_0}$ satisfies $|\tilde{c}_{m_0}| \le \cL^C$. Separating the smooth kernel $\widehat{\Phi}_{a, b, g_0}(k V / r_0)$ via Mellin inversion and dyadic decomposition reduces $\Sigma^{\mathrm{dual}}(a, b, g_0)$ to the trilinear Kloosterman-fraction form $\mathcal{K}(\tilde{\mathbf{c}}, \overline{\tilde{\mathbf{c}}}, \nu; \vartheta_0)$ with balanced lengths $M_0 \asymp R_0 \asymp YM/g_0$, third length $K_0 \asymp Y M^2 X^\eps / (g_0 X)$, and $|\vartheta_0| \ll Y/g_0 = X^{o(1)}$.
+
+The trivial bound on $\Sigma^{\mathrm{dual}}(a, b, g_0)$ is $(V/R_0) \cdot (M/g_0)^2 \cdot K_0 \cdot X^{o(1)} \asymp (M^2/g_0^2) X^{o(1)}$, whereas the target bound for fixed $(a, b, g_0)$ is $(X/Y) X^{-c_1(\eta)} = (M V / Y) X^{-c_1(\eta)}$. We therefore need a saving exceeding $\frac{Y M}{g_0^2 V} X^{o(1)} = \frac{K_0}{g_0} X^{o(1)}$ over the trivial bound (note that $g_0 \ge 1$ only helps, so the worst case is $g_0 = 1$, where $M_0 = R_0 \asymp YM$ and $K_0 \asymp Y M^2 X^\eps / X$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Using Bettin--Chandee~\cite[Theorem~1]{BC2018}:} For balanced $M_0 \asymp R_0$ and $1 \le K_0 \le M_0^{1/2}$ with $|\vartheta_0| = X^{o(1)}$, \cite[Theorem~1]{BC2018} saves $M_0^{1/20 - o(1)} K_0^{3/20}$ over the trivial bound. This beats $K_0$ with a power saving whenever
+  \[
+    K_0^{17/20} \;<\; M_0^{1/20 - o(1)}
+    \;\Longleftrightarrow\; \frac{M^2}{X} \;<\; M^{1/17 - o(1)}
+    \;\Longleftrightarrow\; M \;<\; X^{\frac{17}{33} - \eta}
+    \;\Longleftrightarrow\; V \;>\; X^{\frac{16}{33} + \eta}.
+  \]
+  \item \emph{Using the double spectral large sieve~\cite[Theorem~1.1, eq.~(1.2)]{Arzeno2026dls}:} Applying the general-$\vartheta$ estimate~\cite[(1.2)]{Arzeno2026dls} with $\theta = \frac{7}{64}$ and $L = R_0^{25/164}$ for $K_0 \le L$ (noting that $|\vartheta_0| \ll Y = X^{o(1)}$ keeps $(1 + |\vartheta_0| K_0 / L)^{1/8} \ll Y^{1/8} = X^{o(1)}$ and $\sqrt{|\vartheta_0| K_0}/R_0 \ll R_0^{-303/328 + o(1)}$ strictly dominated by $R_0^{-25/328} K_0^{-1/2}$) saves $M_0^{25/328 - o(1)} K_0^{1/2}$ over the trivial bound. This beats $K_0$ with power saving $X^{\frac{303}{328}\eta - o(1)}$ whenever
+  \[
+    K_0 \;<\; M_0^{25/164 - o(1)}
+    \;\Longleftrightarrow\; \frac{M^2}{X} \;<\; M^{25/164 - o(1)}
+    \;\Longleftrightarrow\; M^{\frac{303}{164}} \;<\; X^{1 - o(1)}
+    \;\Longleftrightarrow\; M \;<\; X^{\frac{164}{303} - \eta},
+  \]
+  equivalently $V > X^{\frac{139}{303} + \eta}$.
+\end{enumerate}
+Summing over $g_0 \mid h(a - b)$ and all $O(Y^2) = X^{o(1)}$ pairs $(a, b)$ proves~\eqref{eq:typeI_power}.
+\end{proof}
+
+\begin{remark}[Residual non-smooth and short-smooth regions]\label{rem:trilinear}
+In Heath-Brown's identity at $K = 3$, Theorem~\ref{thm:typeI_beta} handles all smooth-variable Type~I pieces with $V > X^{139/303}$ (for every $\beta < 1$ with power saving), leaving both the shorter smooth-variable slices ($V \le X^{139/303}$, such as $m_1 \sim m_2 \sim X^{0.3}$ with smooth $v \sim X^{0.4}$) and the non-smooth Type~II / trilinear regions (including the pure trilinear corner $n = m_1 m_2 m_3$ with $m_i \sim X^{1/3}$). Inside $b m_1 m_2 m_3 - a r_1 r_2 r_3 = h(a-b)$, applying Cauchy--Schwarz to smooth one pair $(m_3, r_3) \sim X^{1/3}$ saves $X^{1/6}$ on the diagonal, but produces a $2 \times 2$ linear system in $(m_3, r_3)$ with a unique rational Cramer solution on the off-diagonal (leaving no inner sum for Poisson summation and returning the trivial bound $X/Y$). Harman's positivity sieve does not apply because $\mu(n+2)$ and $g_{h_N}(n+2)$ are signed, while Circle Method and Mellin/Perron decompositions lose $X^{1/2}$ on minor arcs. Closing $\beta > \frac{1}{2}$ globally thus requires a direct $R = 1$ spectral bound covering these residual determinant sums.
+\end{remark}
+
+\section{Computational Verification}\label{sec:numerics}
+
+All key algebraic identities and finite-scale behaviors were checked independently in Python (using a $C^2$ quintic transition profile $\chi_{\mathrm{num}}$ on $[1/2, 1]$ in the numerical quadrature scripts, whereas the theorems take $\chi \in C^\infty$, such as $\chi_0$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Weighted Graham--Selberg $L^2$ factorization for $c < 1/3$} (\texttt{verify\_\allowbreak frente2\_\allowbreak c\_\allowbreak 1\_\allowbreak 3\_\allowbreak break\allowbreak through.py}): On $A = 150{,}000$, checks exact disjointness $\gcd(q_1, q_2) = 1$ and Selberg-weighted $L^2$ factorization for $c < \alpha$, verifies all parameter inequalities of Theorem~\ref{thm:c_1_3}(1) in exact rational (\texttt{Fraction}) arithmetic across $99$ points $c \in (0, 1/3)$, and verifies strict $p = 2$ optimality in Theorem~\ref{thm:c_1_3}(2).
+  \item \emph{Exact Fourier decoupling~\eqref{eq:fourier_decouple}} (\texttt{test\_\allowbreak c\_\allowbreak to\_\allowbreak 1\_\allowbreak 2\_\allowbreak fourier\_\allowbreak sieve.py}): Checked across $619$ coprime pairs $(a, q)$ with prime factors of $a$ strictly below $Y = 120$ ($a \in \{6, 15, 21, 35, 77, 105, 115\}$), matching direct evaluation of $g_{h_N}(aq)$ to maximum numerical quadrature error $8.999 \times 10^{-5}$, with $\int_\R |\widehat{F}(\xi)|\,d\xi = 0.6203$ and $|c_\xi(q)| \le \tau(q)$ verified at every point.
+  \item \emph{Exact finite Fourier--Laplace Euler product~\eqref{eq:Q_V}--\eqref{eq:Q_V_euler}} (\texttt{verify\_\allowbreak c\_\allowbreak 1\_\allowbreak 2\_\allowbreak breakthrough.py}): At $Y = 60$, $z_0 = 7$, with an allowed interval $S = (17, 29]$ inside $(z_0, Y]$ and the exact $p \mid g$ factor $\gamma_p$, the direct double sum $Q_{\mathrm{norm}}^{(\cV)}(60) = 2.544287$ matches the shifted-contour finite Euler-product integral $2.544222$ (imaginary part $-2.47 \times 10^{-16}$) to relative quadrature error $2.574 \times 10^{-5}$.
+  \item \emph{Finite-scale shifted-prime second moment and rational parameter check} (\texttt{verify\_\allowbreak c\_\allowbreak 1\_\allowbreak 2\_\allowbreak breakthrough.py}): On $A = 150{,}000$ and $z_1 = 30{,}000$, with an allowed interval $S \subset (z_0, Y]$ at $z_0 = 19$ and $Y \in \{500, 2000, 10000\}$, the normalized ratio $M_2(\cV) / (A(\log Y)^2/\log z_1)$ remains bounded ($0.5328 \to 0.4563 \to 0.4443$), consistent with~\eqref{eq:sifted_l2_overlap}. Exact rational (\texttt{Fraction}) checks verify all parameter inequalities of Theorem~\ref{thm:c_1_2} across all $99$ points $c = \frac{1}{200}, \dots, \frac{99}{200}$.
+  \item \emph{Small-scale spectrum of $\mathsf{B}_Y$} (\texttt{test\_\allowbreak beta\_\allowbreak break\_\allowbreak B\_\allowbreak Y.py}): On $V_0 = [M, 2M]\times[N, 2N]$ up to $X = 900$ ($M = N = 30$) after projecting out low-$q$ major-arc modes, all-integer sets $a, b \in [Y_1, Y_2]$ give average degrees $d \in [0.61, 5.27]$ with $\|\mathsf{B}_Y^{\mathrm{min}}\|/\sqrt{d} \in [2.168, 2.496]$ (while prime-only sets give $d \in [0.64, 1.78]$ and ratios $2.809\text{--}3.038$; at these small degrees, $2\sqrt{d - 1}$ lies below the measured ratios, so these runs are exploratory only).
+\end{enumerate}
+
+\begin{thebibliography}{12}
+
+\bibitem{Arzeno2026lb}
+L.~Arzeno, \emph{The Leak Bound for the Twin-Prime Sum in Lean~4, Assuming Lichtman's Bilinear Estimate at Shift~$2$ and Bombieri--Vinogradov for~$\mu$, with Twin Primes under a Long Elliott--Halberstam Hypothesis}, v3, December 2026.
+
+\bibitem{Arzeno2026h1}
+L.~Arzeno, \emph{Lichtman's Bilinear Estimate at Shift~$2$, Lemma~A.1 of L\"u--Wang--Wu and Bombieri--Vinogradov for~$\mu$ in Lean~4, with Twin Primes under a Long Elliott--Halberstam Hypothesis}, v2, Zenodo \href{https://doi.org/10.5281/zenodo.25238439}{doi:10.5281/zenodo.25238439} (concept DOI \href{https://doi.org/10.5281/zenodo.25206945}{10.5281/zenodo.25206945}), December 2026.
+
+\bibitem{Arzeno2026dls}
+L.~Arzeno, \emph{A Double Spectral Large Sieve for Trilinear Kloosterman Fractions, Unbalanced Convolutions, and the Twisted Second Moment of $\zeta(\frac{1}{2}+it)$ up to $T^{164/303}$}, December 2026.
+
+\bibitem{Arzeno2026art4}
+L.~Arzeno, \emph{Expanding the Twin-Prime Leak Cut from $c < 1/6$ to $c < 1/4$ via Graham--Selberg $L^2$-Interpolation and the Exact $\beta < 1/2$ Structural Barrier of Lichtman's Trace Expander}, Zenodo \href{https://doi.org/10.5281/zenodo.25643589}{doi:10.5281/zenodo.25643589}, December 2026.
+
+\bibitem{BC2018}
+S.~Bettin and V.~Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv.\ Math.\ \textbf{328} (2018), 1234--1262.
+
+\bibitem{FI2010}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de cribro}, Amer.\ Math.\ Soc.\ Colloq.\ Publ., vol.~57, AMS, Providence, RI, 2010.
+
+\bibitem{Graham1978}
+S.~Graham, \emph{An asymptotic estimate related to Selberg's sieve}, J.\ Number Theory \textbf{10} (1978), 83--94.
+
+\bibitem{Lichtman2026}
+J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, arXiv:2611.28392v1 (2026).
+
+\end{thebibliography}
+
+\end{document}
