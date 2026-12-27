@@ -1,10 +1,10 @@
 # Expanding the Twin-Prime Leak Cut to the Sharp L^1 Ceiling c < 1/2 via Exact Fourier Decoupling and Sifted Fourier–Laplace Euler Products, with an Extended Smooth-Variable Type I Range down to V > X^{139/303}
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Date:** December 26, 2026 (`v1.0.0`)  
+**Date:** December 26, 2026 (`v1.0.1`)  
 **MSC 2020:** `Primary 11N36; Secondary 11N05, 11N37, 11L05`  
 **Repository:** https://github.com/LeonardoArzeno/twin-prime-leak-cut-one-half-fourier-euler  
-**Zenodo DOI:** [10.5281/zenodo.25671208](https://doi.org/10.5281/zenodo.25671208) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25671208.svg)](https://doi.org/10.5281/zenodo.25671208)
+**Zenodo DOI:** [10.5281/zenodo.25700050](https://doi.org/10.5281/zenodo.25700050) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25700050.svg)](https://doi.org/10.5281/zenodo.25700050)
 
 ## Overview
 
@@ -18,8 +18,8 @@ Twin-prime deduction remains conditional on EHL(c) at level x exp(-(log x)^c / 2
 
 | File | Size (bytes) | MD5 |
 |---|---:|---|
-| `paper/ArtigoA_Twin_Prime_Leak_Cut_One_Half_and_TypeI_Beta_Break.pdf` | 610,011 | `7EF6264673782B4C13C5C45E9802FFA4` |
-| `paper/ArtigoA_Twin_Prime_Leak_Cut_One_Half_and_TypeI_Beta_Break.tex` | 55,546 | `B64AB39D09DE753D065D845DB5041D6A` |
+| `paper/ArtigoA_Twin_Prime_Leak_Cut_One_Half_and_TypeI_Beta_Break.pdf` | 618,451 | `788129599ADAC49632FF3A870FD296AD` |
+| `paper/ArtigoA_Twin_Prime_Leak_Cut_One_Half_and_TypeI_Beta_Break.tex` | 57,166 | `0497F160248393F4D341CEBFCC09A4CF` |
 | `scripts/verify_frente2_c_1_3_breakthrough.py` | 6,610 | `987FFA25018C51FDC90AB1D860347928` |
 | `scripts/test_c_to_1_2_fourier_sieve.py` | 8,439 | `A027D86B1A8E4834CC4064E966CE5BBE` |
 | `scripts/verify_c_1_2_breakthrough.py` | 11,832 | `7073242D30364122D1EB02480EAEE9A1` |

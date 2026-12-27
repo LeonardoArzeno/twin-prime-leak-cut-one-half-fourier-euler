@@ -80,7 +80,7 @@ Fix $c > 0$ and a smooth cutoff $\chi \in C^\infty(\R)$ with $\chi \equiv 1$ on 
 \begin{equation}\label{eq:hN}
   h_N(k) \;:=\; \log k \cdot \chi\!\left(\frac{\log k}{\ell_N}\right),
 \end{equation}
-so that $h_N(k) = 0$ for all $k \ge Y$. Let $\EHL(c)$ denote the long Elliott--Halberstam hypothesis asserting Bombieri--Vinogradov for primes in the fixed residue class $n \equiv -2 \pmod{q}$ up to level $x\exp(-(\log x)^c / 2)$. In~\cite{Arzeno2026lb}, the leak bound $V_{h_N}(N) = o(N)$ and the conditional twin-prime deduction $\EHL(c) \implies \sum_{n \le N}\Lambda(n)\Lambda(n+2) = \SG N + o(N)$ were formalized in Lean~4 for $0 < c < \frac{1}{6}$ under two explicit hypotheses: $\Hb(\alpha, \beta, \zeta)$ (the shift-$2$ form of Lichtman's bilinear estimate~\cite{Lichtman2026} for $0 < \alpha < \beta < \frac{1}{2}$, $\frac{2}{3} < \zeta < 1$) and $\Hm$ (weighted Bombieri--Vinogradov for $\mu$). In~\cite{Arzeno2026h1} (v2), both untwisted $\Hb$ and $\Hm$ were proved in Lean~4 without \texttt{sorry}. In~\cite{Arzeno2026art4}, replacing the pointwise divisor bound on exceptional integers $E(n+2) = 1$ by the unsifted Graham--Selberg $L^2$-moment $\sum_{A < n \le 2A}\Lambda(n)|g_{h_N}(n+2)|^2 \ll A\ell_N$ expanded the range to $0 < c < \frac{1}{4}$.
+so that $h_N(k) = 0$ for all $k \ge Y$. Let $\EHL(c)$ denote the long Elliott--Halberstam hypothesis asserting Bombieri--Vinogradov for primes in the fixed residue class $n \equiv -2 \pmod{q}$ up to level $x\exp(-(\log x)^c / 2)$. Following the twin-prime / M\"obius parity architecture of Murty--Vatwani~\cite{MV2017,MV2018} and the prime-divisibility expander lineage of Helfgott--Radziwi\l\l~\cite{HR2022} and Lichtman~\cite{Lichtman2026}, in~\cite{Arzeno2026lb} the leak bound $V_{h_N}(N) = o(N)$ and the conditional twin-prime deduction $\EHL(c) \implies \sum_{n \le N}\Lambda(n)\Lambda(n+2) = \SG N + o(N)$ were formalized in Lean~4 for $0 < c < \frac{1}{6}$ under two explicit hypotheses: $\Hb(\alpha, \beta, \zeta)$ (the shift-$2$ form of Lichtman's bilinear estimate~\cite{Lichtman2026} for $0 < \alpha < \beta < \frac{1}{2}$, $\frac{2}{3} < \zeta < 1$) and $\Hm$ (weighted Bombieri--Vinogradov for $\mu$, cf.~\cite{MV2018}). In~\cite{Arzeno2026h1} (v2), both untwisted $\Hb$ and $\Hm$ were proved in Lean~4 without \texttt{sorry}. In~\cite{Arzeno2026art4}, replacing the pointwise divisor bound on exceptional integers $E(n+2) = 1$ by the unsifted Graham--Selberg $L^2$-moment $\sum_{A < n \le 2A}\Lambda(n)|g_{h_N}(n+2)|^2 \ll A\ell_N$ expanded the range to $0 < c < \frac{1}{4}$.
 
 In~\cite{Arzeno2026art4}, two structural obstacles appeared to block further progress while $\beta < \frac{1}{2}$:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
@@ -91,7 +91,7 @@ In~\cite{Arzeno2026art4}, two structural obstacles appeared to block further pro
 The first main contribution of this paper is to resolve \emph{both} obstacles: Theorem~\ref{thm:c_1_3} reaches $0 < c < \frac{1}{3}$ using only the untwisted Lean-formalized $\Hb$ and $\Hm$ of~\cite{Arzeno2026h1}, while Theorem~\ref{thm:c_1_2} proves a prime-twisted extension $\Hb^{\mathrm{twist}}$ inside Lichtman's framework~\cite{Lichtman2026} (Lemma~\ref{lem:twisted_H1}) and pushes $V_{h_N}(N) = o(N)$ all the way to the exact $L^1$ ceiling $c < \beta$ (reaching $0 < c < \frac{1}{2}$).
 
 \begin{theorem}[Intermediate $c < 1/3$ jump and $p = 2$ optimality for $c < \alpha$]\label{thm:c_1_3}
-Let $0 < c < \alpha < \beta < \frac{1}{2}$ and $\frac{2}{3} < \zeta < 1$. Keep the notation of~\cite{Arzeno2026art4}, with $E(m) \in \{0, 1\}$ indicating fewer than $3k$ active dyadic prime intervals in $[e^{\cL^\alpha}, e^{\cL^\beta}]$ ($\cL = \log A$).
+Let $0 < c < \alpha < \beta < \frac{1}{2}$ and $\frac{2}{3} < \zeta < 1$. Keep the notation of~\cite{Arzeno2026art4}, with $E(m) \in \{0, 1\}$ indicating fewer than $3k$ active doubly-exponential prime intervals (dyadic in $\log p$, so $B = (\beta - \alpha)\log_2\cL$ and $\sum_{p \in \cP_j}(p - 1)^{-1} = \log 2 + o(1)$) in $[e^{\cL^\alpha}, e^{\cL^\beta}]$ ($\cL = \log A$).
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item \emph{(Sifted second moment for $c < \alpha$):} Unconditionally (using only Bombieri--Vinogradov for primes and Selberg's upper-bound sieve),
   \begin{equation}\label{eq:sifted_l2_small_c}
@@ -255,7 +255,7 @@ Keep the hypotheses and notation of~\cite[Sections~6 and~8--11]{Lichtman2026} ad
 \[
   \omega(m) \;:=\; \prod_{i \in S}\prod_{\substack{p \mid m \\ p \in \cP_i}} p^{i\tau}, \qquad \bigl|\omega(m)\bigr| = 1.
 \]
-For $x/4 \le X = MN \le 3x$, $M, N \ge x^\delta$, $\tilde{\alpha}_m = \mu(m)R_z(m)m^{iv}w(m)$ ($|v| \le x^{C_0}$, $\|w\|_\infty + \operatorname{Var}(w) \le C_w$), and $|\beta_r| \le \cL^C$, set
+For $x/4 \le X = MN \le 3x$, $M, N \ge x^\delta$, $\tilde{\alpha}_m = \mu(m)R_z(m)m^{iv}w(m)$ ($|v| \le x^{C_0}$, $\|w\|_\infty + \operatorname{Var}(w) \le C_w$), $|\beta_r| \le \cL^C$, and $V := \prod_{i=1}^k \sum_{p \in \cP_i} \frac{1}{p} \le 1$, set
 \[
   S_{Y_0, \omega}(q) \;:=\; \sum_{\substack{a \in \cA,\; m, r \\ mr + 2 = a q}} \eta_{Y_0}(a)\,\omega(a)\,\tilde{\alpha}_m\,\beta_r,
   \qquad
@@ -287,7 +287,7 @@ Splitting $Q_{Y_0, \omega} = Q_{Y_0, \omega}^{\mathrm{maj}} + Q_{Y_0, \omega}^{\
     \qquad
     \langle f_D,\; \mathsf{A}_D^{(\omega)} f_D \rangle \;=\; \langle \Omega f_D,\; \mathsf{A}_D (\Omega f_D) \rangle.
   \]
-  Since $\Omega$ is diagonal unitary, $\|\Omega f_D\| = \|f_D\|$ and $\sup|\Omega f_D| = \sup|f_D|$ identically. Applying Lemma~9.4, Lemma~9.5, and Proposition~9.6 of~\cite{Lichtman2026} directly to the untwisted operator $\mathsf{A}_D$ evaluated on the vector $\Omega f_D$ (without modifying a single step of the root averaging in Section~10 or prime-lifetime bounds in Section~11) yields $|Q_{Y_0, \omega}^{\mathrm{min}}| \ll_{A_2} X Y_0\cL^{-A_2}$ uniformly in $S$ and $\tau$.
+  Since $\Omega$ is diagonal unitary, $\|\Omega f_D\| = \|f_D\|$ and $\sup|\Omega f_D| = \sup|f_D|$ identically. Moreover, on the support of $f_D$ in~\cite[Section~9, immediately after (9.8)]{Lichtman2026}, the divisor $c$ is uniquely determined by $\mathsf{v}$ as the active divisor of $x$, so $(\Omega f_D)(\mathsf{v}, c) = \omega(c) f_D(\mathsf{v}, c)$ remains a function of $\mathsf{v}$ alone and preserves the expansion $f = \sum_{\mathsf{v}} f(\mathsf{v}) u_{\mathsf{v}}$ required in~\cite[Lemma~9.5]{Lichtman2026}. Applying Lemma~9.4, Lemma~9.5, and Proposition~9.6 of~\cite{Lichtman2026} directly to the untwisted operator $\mathsf{A}_D$ evaluated on the vector $\Omega f_D$ (without modifying a single step of the root averaging in Section~10 or prime-lifetime bounds in Section~11) yields $|Q_{Y_0, \omega}^{\mathrm{min}}| \ll_{A_2} X Y_0\cL^{-A_2}$ uniformly in $S$ and $\tau$.
 \end{enumerate}
 Summing the major and minor arc bounds proves~\eqref{eq:twisted_H1}.
 \end{proof}
@@ -375,10 +375,11 @@ where $T_{Y_0, \xi, S} = \sum_{q \le 4A/Y_0} \tilde{c}_\xi(q)\,S_{Y_0, \xi, S}(q
 \[
   S_{Y_0, \xi, S}(q) \;:=\; \sum_{\substack{a \in \cA,\; m, r \\ mr + 2 = aq}} \eta_{Y_0}(a)\,\omega_{\xi, S}(a)\,\alpha_m\,\beta_r.
 \]
-Truncate $|\xi| > \cL^{A_1 + 10}$ using $|\widehat{F}(\xi)| \ll_M (1+|\xi|)^{-M}$ and the trivial bound $|T_{Y_0,\xi,S}| \ll A\cL^{O(1)}$. For $|\xi| \le \cL^{A_1 + 10}$, Cauchy--Schwarz on $q$ gives
+Truncate $|\xi| > \cL^{A_1 + 10}$ using $|\widehat{F}(\xi)| \ll_M (1+|\xi|)^{-M}$ and the trivial bound $|T_{Y_0,\xi,S}| \ll A\cL^{O(1)}$. For $|\xi| \le \cL^{A_1 + 10}$, Cauchy--Schwarz on $q$ gives (since $V = \prod_{i=1}^k \sum_{p \in \cP_i} p^{-1} \le 1$)
 \[
   |T_{Y_0, \xi, S}|^2 \;\le\; \Bigl(\sum_{q \le 4A/Y_0}\tau(q)^2\Bigr)\sum_{q \ge 1}|S_{Y_0,\xi,S}(q)|^2
-  \;\ll\; \frac{A}{Y_0}\cL^3 \cdot Q_{Y_0, \xi, S}.
+  \;\ll\; \frac{A}{Y_0}\cL^3 \cdot V^2 Q_{Y_0, \xi, S}
+  \;\le\; \frac{A}{Y_0}\cL^3 \cdot Q_{Y_0, \xi, S}.
 \]
 Applying Lemma~\ref{lem:twisted_H1} with $\tau = \frac{2\pi\xi}{\ell_N}$ gives $Q_{Y_0, \xi, S} \ll_{A_2} A Y_0\cL^{-A_2}$ uniformly in $S \subseteq \{1, \dots, k\}$ and $|\xi| \le \cL^{A_1 + 10}$. Choosing $A_2 > 2A_1 + 10$ and integrating over $\xi$ with $\int_\R |\widehat{F}(\xi)|\,d\xi \ll 1$ proves~\eqref{eq:typ_bound}.
 
@@ -417,7 +418,7 @@ The equation $m_0 v_1 - r_0 v_2 = \vartheta_0$ fixes $v_1 \equiv \vartheta_0 \ov
 \]
 where $\tilde{c}_{m_0} = c_{g_0 m_0 / b}\1_{b \mid g_0 m_0}$ satisfies $|\tilde{c}_{m_0}| \le \cL^C$. Separating the smooth kernel $\widehat{\Phi}_{a, b, g_0}(k V / r_0)$ via Mellin inversion and dyadic decomposition reduces $\Sigma^{\mathrm{dual}}(a, b, g_0)$ to the trilinear Kloosterman-fraction form $\mathcal{K}(\tilde{\mathbf{c}}, \overline{\tilde{\mathbf{c}}}, \nu; \vartheta_0)$ with balanced lengths $M_0 \asymp R_0 \asymp YM/g_0$, third length $K_0 \asymp Y M^2 X^\eps / (g_0 X)$, and $|\vartheta_0| \ll Y/g_0 = X^{o(1)}$.
 
-The trivial bound on $\Sigma^{\mathrm{dual}}(a, b, g_0)$ is $(V/R_0) \cdot (M/g_0)^2 \cdot K_0 \cdot X^{o(1)} \asymp (M^2/g_0^2) X^{o(1)}$, whereas the target bound for fixed $(a, b, g_0)$ is $(X/Y) X^{-c_1(\eta)} = (M V / Y) X^{-c_1(\eta)}$. We therefore need a saving exceeding $\frac{Y M}{g_0^2 V} X^{o(1)} = \frac{K_0}{g_0} X^{o(1)}$ over the trivial bound (note that $g_0 \ge 1$ only helps, so the worst case is $g_0 = 1$, where $M_0 = R_0 \asymp YM$ and $K_0 \asymp Y M^2 X^\eps / X$):
+Since $\gcd(a, b) = 1$, factoring $g_0 = \gcd(bm, ar) = g_1 g_2 g_3$ with $g_1 = \gcd(b, r)$, $g_2 = \gcd(a, m)$, and $g_3 = \gcd(m/g_2, r/g_1)$ shows there are $\ll M^2/(g_1 g_2 g_3^2) \le M^2/g_0$ pairs $(m, r)$, giving the trivial bound $(V/R_0) \cdot (M^2/g_0) \cdot K_0 \cdot X^{o(1)} \asymp (M^2/g_0) X^{o(1)}$ on $\Sigma^{\mathrm{dual}}(a, b, g_0)$ (with $g_0 \mid h(a - b)$ satisfying $g_0 \ll Y = X^{o(1)}$), whereas the target bound for fixed $(a, b, g_0)$ is $(X/Y) X^{-c_1(\eta)} = (M V / Y) X^{-c_1(\eta)}$. We therefore need a saving exceeding $\frac{Y M}{g_0 V} X^{o(1)} = K_0 X^{o(1)}$ over the trivial bound (with $M_0 = R_0 \asymp YM/g_0 = M X^{o(1)}$ and $K_0 \asymp Y M^2 X^\eps / (g_0 X) = (M^2/X) X^{o(1)}$, worst case $g_0 = 1$):
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item \emph{Using Bettin--Chandee~\cite[Theorem~1]{BC2018}:} For balanced $M_0 \asymp R_0$ and $1 \le K_0 \le M_0^{1/2}$ with $|\vartheta_0| = X^{o(1)}$, \cite[Theorem~1]{BC2018} saves $M_0^{1/20 - o(1)} K_0^{3/20}$ over the trivial bound. This beats $K_0$ with a power saving whenever
   \[
@@ -476,8 +477,17 @@ J.~Friedlander and H.~Iwaniec, \emph{Opera de cribro}, Amer.\ Math.\ Soc.\ Collo
 \bibitem{Graham1978}
 S.~Graham, \emph{An asymptotic estimate related to Selberg's sieve}, J.\ Number Theory \textbf{10} (1978), 83--94.
 
+\bibitem{HR2022}
+H.~A.~Helfgott and M.~Radziwi\l\l, \emph{Expansion, divisibility and parity}, arXiv:2103.06853v2 (2022).
+
 \bibitem{Lichtman2026}
 J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, arXiv:2611.28392v1 (2026).
+
+\bibitem{MV2017}
+M.~R.~Murty and A.~Vatwani, \emph{Twin primes and the parity problem}, J.\ Number Theory \textbf{180} (2017), 643--659.
+
+\bibitem{MV2018}
+M.~R.~Murty and A.~Vatwani, \emph{A remark on a conjecture of Chowla}, J.\ Ramanujan Math.\ Soc.\ \textbf{33} (2018), no.~2, 111--123.
 
 \end{thebibliography}
 
